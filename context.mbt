@@ -10,6 +10,7 @@
 ///
 /// Numeric mappings follow `softfloat.h`: NearEven=0, MinMag=1, Min=2,
 /// Max=3, NearMaxMag=4, and Odd=6. The gap at code 5 is intentional.
+#derive(Eq)
 pub(all) enum RoundingMode {
   NearEven
   MinMag
@@ -17,7 +18,7 @@ pub(all) enum RoundingMode {
   Max
   NearMaxMag
   Odd
-} derive(Eq)
+}
 
 ///|
 /// SoftFloat underflow tininess detection mode.
@@ -30,10 +31,11 @@ pub(all) enum RoundingMode {
 ///
 /// Numeric mappings follow `softfloat.h`: BeforeRounding=0 and
 /// AfterRounding=1.
+#derive(Eq)
 pub(all) enum TininessMode {
   BeforeRounding
   AfterRounding
-} derive(Eq)
+}
 
 ///|
 /// SoftFloat specialization profile.
@@ -42,10 +44,11 @@ pub(all) enum TininessMode {
 /// default NaN bit patterns, NaN payload propagation, and the integer value
 /// returned when a float-to-integer conversion raises `Invalid`. It does not
 /// change the public function signatures or make flags global.
+#derive(Eq)
 pub(all) enum Specialization {
   X86_8086SSE
   RISCV
-} derive(Eq)
+}
 
 ///|
 /// Accumulated IEEE exception flags.

@@ -10,20 +10,20 @@ Rebuild the generated MoonBit batch test packages from the existing fixture
 files:
 
 ```bash
-tools/test_gen.mjs packages
+moon run --target native tools/test_gen.mbtx packages
 moon fmt
 ```
 
 Validate the committed fixture file structure:
 
 ```bash
-tools/check_vectors.sh
+moon run --target native tools/check_vectors.mbtx
 ```
 
-`check_smoke.sh` is kept as a compatibility alias:
+`check_smoke.mbtx` is kept as a compatibility alias:
 
 ```bash
-tools/check_smoke.sh
+moon run --target native tools/check_smoke.mbtx
 ```
 
 ## Fixtures
@@ -63,7 +63,7 @@ The larger fixture set includes:
 MoonBit, folds each result and exception flag into a per-file digest, and
 checks those digests with `@debug.assert_eq` against the committed records.
 
-`tools/test_gen.mjs packages` converts the committed fixtures into MoonBit test
+`moon run --target native tools/test_gen.mbtx packages` converts the committed fixtures into MoonBit test
 packages under `sweep_test/batch<N>/`. Core and smoke files are emitted as
 direct record assertions; sweep files are emitted as 200-record digest range
 tests. Generated batch packages use at most 10 MoonBit test files per package

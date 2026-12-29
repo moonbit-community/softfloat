@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/softfloat"
 
 // Values
@@ -291,6 +291,7 @@ pub fn F64::to_ui32_min_mag(Self, Context, Bool) -> SoftResult[UInt32]
 pub fn F64::to_ui64(Self, Context, RoundingMode, Bool) -> SoftResult[UInt64]
 pub fn F64::to_ui64_min_mag(Self, Context, Bool) -> SoftResult[UInt64]
 
+#derive(Eq)
 pub(all) enum RoundingMode {
   NearEven
   MinMag
@@ -298,7 +299,7 @@ pub(all) enum RoundingMode {
   Max
   NearMaxMag
   Odd
-} derive(Eq)
+}
 pub fn RoundingMode::equal(Self, Self) -> Bool
 pub fn RoundingMode::not_equal(Self, Self) -> Bool
 
@@ -307,17 +308,19 @@ pub(all) struct SoftResult[T] {
   context : Context
 }
 
+#derive(Eq)
 pub(all) enum Specialization {
   X86_8086SSE
   RISCV
-} derive(Eq)
+}
 pub fn Specialization::equal(Self, Self) -> Bool
 pub fn Specialization::not_equal(Self, Self) -> Bool
 
+#derive(Eq)
 pub(all) enum TininessMode {
   BeforeRounding
   AfterRounding
-} derive(Eq)
+}
 pub fn TininessMode::equal(Self, Self) -> Bool
 pub fn TininessMode::not_equal(Self, Self) -> Bool
 
