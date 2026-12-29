@@ -1,0 +1,55 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/async/stdio",
+  "moonbitlang/core/env",
+  "moonbitlang/core/path",
+}
+----
+
+///|
+async fn find_test_gen() -> String {
+  if @fs.exists("tools/test_gen.mbtx") {
+    return "tools/test_gen.mbtx"
+  }
+  if @fs.exists("test_gen.mbtx") && @fs.exists("vectors") {
+    return "test_gen.mbtx"
+  }
+  let mut dir = @path.Path(@env.current_dir().unwrap_or("."))
+  for _ in 0..<16 {
+    let candidate = (dir / @path.Path("tools") / @path.Path("test_gen.mbtx")).to_string()
+    if @fs.exists(candidate) {
+      return candidate
+    }
+    let parent = dir.dirname()
+    if parent == dir {
+      break
+    }
+    dir = parent
+  }
+  "tools/test_gen.mbtx"
+}
+
+///|
+fn main {
+  let script = find_test_gen()
+  let result = @process.run(
+    "moon",
+    ["run", "--target", "native", script, "check"],
+    stdin=Inherit,
+    stdout=Inherit,
+    stderr=Inherit,
+    accepted_exit_code=_ => true,
+  ) catch {
+    err => {
+      @stdio.stderr.text.write("check_vectors failed: \{err}\n") catch {
+        _ => ()
+      }
+      @env.exit(1)
+    }
+  }
+  if result.exit_code != 0 {
+    @env.exit(result.exit_code)
+  }
+}
